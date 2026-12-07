@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'uide.autonomo2'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+application {
+    mainClass = 'TcpClient'
+}
+
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor TCP'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'TcpServer'
+
+    args(
+        project.findProperty('port') ?: '8080'
+    )
+
+    workingDir = rootProject.projectDir.parentFile
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente TCP'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'TcpClient'
+
+    args(
+        project.findProperty('host') ?: 'localhost',
+        project.findProperty('port') ?: '8080'
+    )
+
+    workingDir = rootProject.projectDir.parentFile
+}
+
+tasks.named('run', JavaExec) {
+    workingDir = rootProject.projectDir.parentFile
+}
+
+tasks.register('testCharacters', JavaExec) {
+    group = 'verification'
+    description = 'Verifica el catalogo de personajes'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'CharacterRepository'
+
+    workingDir = rootProject.projectDir.parentFile
+}
