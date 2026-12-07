@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Jhonnatan",
+    "score": 0,
+    "correctAnswers": 0,
+    "won": false,
+    "date": "2026-12-07T05:18:01.029546300Z"
+  },
+  {
+    "name": "Yesy",
+    "score": 0,
+    "correctAnswers": 0,
+    "won": false,
+    "date": "2026-12-07T05:41:03.615972800Z"
+  },
+  {
+    "name": "Yesy",
+    "score": 100,
+    "correctAnswers": 1,
+    "won": false,
+    "date": "2026-12-07T05:42:14.821023900Z"
+  },
+  {
+    "name": "Yesy",
+    "score": 300,
+    "correctAnswers": 3,
+    "won": true,
+    "date": "2026-12-07T05:43:03.440029700Z"
+  }
+]
